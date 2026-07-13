@@ -49,7 +49,7 @@ export default function Hero() {
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-2 rounded-full bg-signal px-6 py-2.5 font-mono text-sm font-medium text-ink transition-all hover:-translate-y-0.5 hover:shadow-[0_8px_24px_-8px_var(--signal)]"
           >
-            View résumé
+            View Résumé
             <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
           <a
