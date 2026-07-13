@@ -85,3 +85,37 @@
 .animate-pulse-glow {
   animation: pulse-glow 2.8s ease-in-out infinite;
 }
+
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
+.flow-dash {
+  stroke-dasharray: 0.12 0.22;
+  animation: flow-dash 1.8s linear infinite;
+}
+
+@keyframes flow-vertical {
+  0% {
+    top: -22%;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+.flow-dash-vertical {
+  position: relative;
+}
+
+.flow-dash-vertical::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 22%;
+  background: linear-gradient(to bottom, transparent, var(--signal), transparent);
+  animation: flow-vertical 2.2s linear infinite;
+}

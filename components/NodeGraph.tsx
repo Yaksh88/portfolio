@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
-type Leaf = { label: string };
+type Leaf = { label: string; usedIn: string[] };
 type Branch = { label: string; x: number; y: number; leaves: Leaf[] };
 
 const BRANCHES: Branch[] = [
@@ -11,25 +11,37 @@ const BRANCHES: Branch[] = [
     label: "BACKEND",
     x: 300,
     y: 130,
-    leaves: [{ label: "FastAPI" }, { label: "PostgreSQL" }],
+    leaves: [
+      { label: "FastAPI", usedIn: ["Meridian", "Lumino"] },
+      { label: "PostgreSQL", usedIn: ["Meridian"] },
+    ],
   },
   {
     label: "FRONTEND & MOBILE",
     x: 610,
     y: 260,
-    leaves: [{ label: "React" }, { label: "React Native" }],
+    leaves: [
+      { label: "React", usedIn: ["Meridian", "TravelX", "Brainwave"] },
+      { label: "React Native", usedIn: ["Lumino", "Nutriverse AI"] },
+    ],
   },
   {
     label: "AI & DATA",
     x: 920,
     y: 130,
-    leaves: [{ label: "LangGraph" }, { label: "pgvector" }],
+    leaves: [
+      { label: "LangGraph", usedIn: ["Meridian", "Lumino"] },
+      { label: "pgvector", usedIn: ["Meridian"] },
+    ],
   },
   {
     label: "INFRA",
     x: 1230,
     y: 260,
-    leaves: [{ label: "AWS Lambda" }, { label: "Terraform" }],
+    leaves: [
+      { label: "AWS Lambda", usedIn: ["Lumino"] },
+      { label: "Terraform", usedIn: ["Lumino"] },
+    ],
   },
 ];
 
@@ -41,11 +53,17 @@ type Hover = { branch: number; leaf: number | null } | null;
 export default function NodeGraph() {
   const reduceMotion = useReducedMotion();
   const [hover, setHover] = useState<Hover>(null);
+  const [mobileActive, setMobileActive] = useState<Hover>(null);
 
   const edgePath = (x1: number, y1: number, x2: number, y2: number) => {
     const midX = x1 + (x2 - x1) / 2;
     return `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`;
   };
+
+  const leafEdgePath = (b: Branch, li: number) =>
+    `M ${b.x} ${b.y + (li === 0 ? -19 : 19)} C ${b.x} ${b.y + LEAF_DY[li] * 0.5}, ${b.x} ${
+      b.y + LEAF_DY[li] * 0.5
+    }, ${b.x} ${b.y + LEAF_DY[li] + (li === 0 ? 14 : -14)}`;
 
   const edgeVariants = {
     hidden: { pathLength: 0, opacity: 0 },
@@ -84,15 +102,19 @@ export default function NodeGraph() {
     return hover.leaf === li ? 1 : 0.4;
   };
 
+  const hoveredLeaf =
+    hover && hover.leaf !== null ? BRANCHES[hover.branch].leaves[hover.leaf] : null;
+
   return (
     <>
       {/* Desktop / tablet: full wide diagram */}
       <div className="hidden sm:block">
         <svg
           viewBox="0 0 1320 400"
-          className="h-auto w-full"
+          className="h-auto w-full overflow-visible"
           role="img"
-          aria-label="Diagram: Yaksh Patel connected to four practice areas — Backend, Frontend & Mobile, AI & Data, and Infrastructure — each branching into the tools he builds with."
+          onMouseLeave={() => setHover(null)}
+          aria-label="Diagram: Yaksh Patel connected to four practice areas — Backend, Frontend & Mobile, AI & Data, and Infrastructure — each branching into the tools he builds with. Hover a tool to see which project it was used in."
         >
           <defs>
             <radialGradient id="rootGlow" cx="50%" cy="50%" r="50%">
@@ -130,15 +152,26 @@ export default function NodeGraph() {
               custom={0.15 + i * 0.08}
             />
           ))}
+          {!reduceMotion &&
+            BRANCHES.map((b, i) => (
+              <path
+                key={`root-flow-${b.label}`}
+                d={edgePath(ROOT.x + 30, ROOT.y, b.x - 62, b.y)}
+                fill="none"
+                stroke="var(--signal)"
+                strokeWidth={2}
+                pathLength={1}
+                className="flow-dash"
+                style={{ opacity: rootEdgeOpacity(i) * 0.7, animationDelay: `${i * -0.5}s` }}
+              />
+            ))}
 
           {/* branch -> leaf edges */}
           {BRANCHES.map((b, bi) =>
             b.leaves.map((leaf, li) => (
               <motion.path
                 key={`branch-edge-${b.label}-${leaf.label}`}
-                d={`M ${b.x} ${b.y + (li === 0 ? -19 : 19)} C ${b.x} ${b.y + LEAF_DY[li] * 0.5}, ${b.x} ${
-                  b.y + LEAF_DY[li] * 0.5
-                }, ${b.x} ${b.y + LEAF_DY[li] + (li === 0 ? 14 : -14)}`}
+                d={leafEdgePath(b, li)}
                 fill="none"
                 stroke="var(--edge)"
                 strokeWidth={1.25}
@@ -150,6 +183,24 @@ export default function NodeGraph() {
               />
             ))
           )}
+          {!reduceMotion &&
+            BRANCHES.map((b, bi) =>
+              b.leaves.map((leaf, li) => (
+                <path
+                  key={`branch-flow-${b.label}-${leaf.label}`}
+                  d={leafEdgePath(b, li)}
+                  fill="none"
+                  stroke="var(--signal)"
+                  strokeWidth={1.75}
+                  pathLength={1}
+                  className="flow-dash"
+                  style={{
+                    opacity: leafEdgeOpacity(bi, li) * 0.7,
+                    animationDelay: `${(bi * 2 + li) * -0.35}s`,
+                  }}
+                />
+              ))
+            )}
 
           {/* root node */}
           <motion.g variants={nodeVariants} initial={initial} animate="visible" custom={0}>
@@ -216,6 +267,7 @@ export default function NodeGraph() {
             b.leaves.map((leaf, li) => {
               const y = b.y + LEAF_DY[li];
               const w = leaf.label.length * 7.2 + 28;
+              const isActive = hover && hover.branch === bi && hover.leaf === li;
               return (
                 <motion.g
                   key={`leaf-${b.label}-${leaf.label}`}
@@ -234,7 +286,7 @@ export default function NodeGraph() {
                     height={28}
                     rx={14}
                     fill="var(--panel)"
-                    stroke={hover && hover.branch === bi && hover.leaf === li ? "var(--signal)" : "var(--line-strong)"}
+                    stroke={isActive ? "var(--signal)" : "var(--line-strong)"}
                   />
                   <text
                     x={b.x}
@@ -242,7 +294,7 @@ export default function NodeGraph() {
                     textAnchor="middle"
                     fontFamily="var(--font-mono)"
                     fontSize={11}
-                    fill={hover && hover.branch === bi && hover.leaf === li ? "var(--paper)" : "var(--muted)"}
+                    fill={isActive ? "var(--paper)" : "var(--muted)"}
                   >
                     {leaf.label}
                   </text>
@@ -250,6 +302,45 @@ export default function NodeGraph() {
               );
             })
           )}
+
+          {/* "used in" tooltip for the hovered leaf */}
+          {hoveredLeaf &&
+            (() => {
+              const b = BRANCHES[hover!.branch];
+              const li = hover!.leaf!;
+              const y = b.y + LEAF_DY[li];
+              const text = `Used in ${hoveredLeaf.usedIn.join(", ")}`;
+              const tw = text.length * 6.4 + 24;
+              const ty = li === 0 ? y - 44 : y + 44;
+              return (
+                <motion.g
+                  initial={{ opacity: 0, y: li === 0 ? 6 : -6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.18 }}
+                >
+                  <rect
+                    x={b.x - tw / 2}
+                    y={ty - 13}
+                    width={tw}
+                    height={26}
+                    rx={13}
+                    fill="var(--ink)"
+                    stroke="var(--signal)"
+                    strokeOpacity={0.7}
+                  />
+                  <text
+                    x={b.x}
+                    y={ty + 4}
+                    textAnchor="middle"
+                    fontFamily="var(--font-mono)"
+                    fontSize={10.5}
+                    fill="var(--signal)"
+                  >
+                    {text}
+                  </text>
+                </motion.g>
+              );
+            })()}
         </svg>
       </div>
 
@@ -271,8 +362,10 @@ export default function NodeGraph() {
             animate={{ scaleY: 1 }}
             transition={{ duration: 0.9, delay: 0.15, ease: "easeInOut" }}
             style={{ transformOrigin: "top" }}
-            className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-edge/35"
-          />
+            className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-edge/35 overflow-hidden"
+          >
+            {!reduceMotion && <div className="flow-dash-vertical h-full w-full" />}
+          </motion.div>
 
           <div className="relative flex flex-col gap-9 pt-8">
             {BRANCHES.map((b, i) => (
@@ -286,18 +379,39 @@ export default function NodeGraph() {
                 <span className="relative z-10 h-2.5 w-2.5 rounded-full bg-signal ring-4 ring-ink" />
                 <p className="font-mono text-xs font-semibold uppercase tracking-widest text-paper">{b.label}</p>
                 <div className="flex flex-wrap justify-center gap-2">
-                  {b.leaves.map((leaf, li) => (
-                    <motion.span
-                      key={leaf.label}
-                      initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.35, delay: 0.42 + i * 0.14 + li * 0.06, ease: "easeOut" }}
-                      className="rounded-full border border-line-strong px-3 py-1 font-mono text-[11px] text-muted"
-                    >
-                      {leaf.label}
-                    </motion.span>
-                  ))}
+                  {b.leaves.map((leaf, li) => {
+                    const isActive =
+                      mobileActive && mobileActive.branch === i && mobileActive.leaf === li;
+                    return (
+                      <motion.button
+                        key={leaf.label}
+                        type="button"
+                        initial={reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.35, delay: 0.42 + i * 0.14 + li * 0.06, ease: "easeOut" }}
+                        onClick={() =>
+                          setMobileActive(isActive ? null : { branch: i, leaf: li })
+                        }
+                        className={`rounded-full border px-3 py-1 font-mono text-[11px] transition-colors ${
+                          isActive
+                            ? "border-signal text-paper"
+                            : "border-line-strong text-muted"
+                        }`}
+                      >
+                        {leaf.label}
+                      </motion.button>
+                    );
+                  })}
                 </div>
+                {mobileActive && mobileActive.branch === i && mobileActive.leaf !== null && (
+                  <motion.p
+                    initial={{ opacity: 0, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="font-mono text-[10.5px] text-signal"
+                  >
+                    Used in {b.leaves[mobileActive.leaf].usedIn.join(", ")}
+                  </motion.p>
+                )}
               </motion.div>
             ))}
           </div>
