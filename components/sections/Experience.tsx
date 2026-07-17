@@ -33,7 +33,7 @@ const ROLES = [
     range: "Oct 2025 — Present",
     company: "Kaizen Software Systems",
     title: "Software Engineer",
-    lead: "Building two production AI products end-to-end — an enterprise RAG knowledge assistant and an agentic fintech wealth platform — owning full-stack architecture from mobile and web through AI pipelines and cloud infra.",
+    lead: "Building two production AI products end-to-end, an enterprise RAG knowledge assistant and an agentic fintech wealth platform, owning full-stack architecture from mobile and web through AI pipelines and cloud infra.",
     products: PRODUCTS,
   },
   {
