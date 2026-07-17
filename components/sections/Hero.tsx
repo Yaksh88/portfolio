@@ -32,7 +32,7 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.16 }}
           className="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl"
         >
-          I build products end-to-end — mobile and web frontends, backend APIs, cloud
+          I build products end-to-end mobile and web frontends, backend APIs, cloud
           infrastructure, and, increasingly, the AI pipelines that sit on top of them.
           Most recently: two production AI platforms, owned from architecture to deploy.
         </motion.p>

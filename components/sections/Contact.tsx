@@ -10,7 +10,7 @@ export default function Contact() {
           Let&apos;s build something that ships.
         </h2>
         <p className="mx-auto mt-5 max-w-xl leading-relaxed text-muted">
-          Open to software engineering roles across the stack — frontend, backend, infra, or
+          Open to software engineering roles across the stack - frontend, backend, infra, or
           AI-adjacent systems. I reply within a day.
         </p>
 
