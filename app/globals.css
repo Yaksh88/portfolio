@@ -119,3 +119,38 @@
   background: linear-gradient(to bottom, transparent, var(--signal), transparent);
   animation: flow-vertical 2.2s linear infinite;
 }
+
+/* blueprint corner brackets — schematic annotation marks */
+.bracket-card {
+  position: relative;
+}
+
+.bracket-card::before,
+.bracket-card::after {
+  content: "";
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  opacity: 0.4;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.bracket-card::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1.5px solid var(--edge);
+  border-left: 1.5px solid var(--edge);
+}
+
+.bracket-card::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1.5px solid var(--edge);
+  border-right: 1.5px solid var(--edge);
+}
+
+.bracket-card:hover::before,
+.bracket-card:hover::after {
+  opacity: 1;
+}
