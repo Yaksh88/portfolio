@@ -1,22 +1,29 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plexSans = IBM_Plex_Sans({
+  variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
 });
 
-export const metadata = {
-  title: 'Yaksh Patel – Full Stack Developer',
-  description: 'Portfolio of Yaksh Patel: Full Stack Developer with expertise in backend systems, APIs, and scalable infrastructure.',
-}
-
+export const metadata: Metadata = {
+  title: "Yaksh Patel | Full-Stack Software Engineer",
+  description:
+    "Yaksh Patel is a full-stack software engineer building products end-to-end — frontend, backend, cloud infrastructure, and AI pipelines. Software Engineer at Kaizen Software Systems.",
+  icons: {
+    icon: "/YP.ico",
+  },
+};
 
 export default function RootLayout({
   children,
@@ -25,9 +32,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${plexSans.variable} ${plexMono.variable} antialiased`}>
         {children}
       </body>
     </html>

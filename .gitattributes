@@ -1,0 +1,3 @@
+
+# Grail sidecar files: union merge prevents conflicts between branches
+.grail/*.json merge=union
