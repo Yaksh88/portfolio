@@ -5,7 +5,7 @@ export default function Contact() {
   return (
     <section id="contact" className="px-6 py-24 sm:px-10 sm:py-32">
       <Reveal className="mx-auto max-w-3xl text-center">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-edge">04 · Get in touch</p>
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-edge">05 · Get in touch</p>
         <h2 className="mt-3 text-balance text-4xl font-semibold tracking-tight text-paper sm:text-5xl">
           Let&apos;s build something that ships.
         </h2>
