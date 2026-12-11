@@ -1,10 +1,10 @@
 import Reveal from "@/components/Reveal";
 
 const STATS = [
-  { value: "33K+", label: "sync events / day handled by the webhook infra I built at Fuel AI" },
-  { value: "50+", label: "API endpoints in Lumino's serverless FastAPI backend" },
-  { value: "~10K", label: "lines of async FastAPI powering Meridian's retrieval service" },
-  { value: "7", label: "services composing the Lumino wealth-management platform" },
+  { value: "300+", label: "users on Lumino, live on the App Store and Google Play" },
+  { value: "33K+", label: "events a day through the webhook pipeline I built at Fuel AI" },
+  { value: "20%", label: "cut in cloud and LLM spend from Lumino's cost dashboard" },
+  { value: "2", label: "open-source systems shipped: an LLM gateway and a workflow engine" },
 ];
 
 export default function Impact() {

@@ -3,49 +3,50 @@ import Reveal from "@/components/Reveal";
 
 const PRODUCTS = [
   {
-    name: "Meridian",
-    tagline: "Enterprise AI Knowledge Assistant",
-    detail: "Multi-tenant RAG platform with hybrid vector + knowledge-graph retrieval.",
-    stack: ["Python", "FastAPI", "LangGraph", "Graphiti", "pgvector", "Neo4j", "Qdrant", "React", "TypeScript"],
+    name: "Lumino",
+    tagline: "Wealth management platform",
+    detail: "luminowealth.ai, live on iOS and Android with 300+ users.",
+    stack: ["TypeScript", "React Native", "React", "Python", "FastAPI", "AWS Lambda", "MongoDB", "Terraform", "Plaid", "LangGraph"],
     bullets: [
-      "Hybrid RAG pipeline running parallel vector search (pgvector/Qdrant) and Neo4j graph traversal via asyncio.gather, with reranking, conditional routing, LLM relevance grading, and automatic query rewriting.",
-      "LLM-powered knowledge-graph construction with Graphiti — auto-extracting entities and temporal relationships with cross-document dedup and idempotent re-ingestion.",
-      "Provider-agnostic LLM layer (OpenAI, Anthropic, Groq, Gemini) with multi-source ingestion from Drive, Confluence, Gmail, OneDrive, SharePoint, and Trello.",
-      "Real-time SSE streaming, JWT + Google OAuth, per-user ACLs, and human-in-the-loop approval gates in a ~10K LOC async FastAPI microservice.",
+      "Built a fintech app for iOS, Android and web that links bank accounts through Plaid and gives users daily budgets, net worth tracking, goals, debt and monthly reports.",
+      "Built an AI alert system with 25+ detectors that flags fraud, duplicate charges and subscription price hikes, using a LangGraph agent with a quality gate, delivered by push and email.",
+      "Built an AI assistant that answers money questions by calling read-only tools over live transaction data, with user identity injected server-side so one user can never reach another's.",
+      "Designed a serverless AWS backend (Lambda, SQS, EventBridge) with 25+ REST modules that processes bank webhooks idempotently and runs scheduled daily insights.",
+      "Secured the API with OAuth, JWT and rotating refresh tokens, verifying Plaid webhook signatures and Apple purchase receipts server-side.",
+      "Migrated hand-built AWS infrastructure for dev and prod to Terraform with zero downtime, and built a cost dashboard that cut cloud and LLM spend by 20%.",
     ],
   },
   {
-    name: "Lumino",
-    tagline: "AI-Powered Wealth Management Platform",
-    detail: "7-service fintech platform: mobile app, web app, serverless backend, agentic AI insight engine.",
-    stack: ["Python", "FastAPI", "LangGraph", "React Native", "MongoDB", "AWS Lambda", "Terraform", "Plaid"],
+    name: "Meridian",
+    tagline: "Enterprise AI platform",
+    detail: "Workplace search, an AI assistant and agents, grounded in a company's internal data and permissions.",
+    stack: ["Python", "FastAPI", "PostgreSQL", "pgvector", "Neo4j", "Qdrant", "LangGraph", "Docker"],
     bullets: [
-      "Agentic financial-insight engine built from scratch with LangGraph — a 3-phase ReAct workflow (triage → investigation → selection) over ~15 constrained tools, reasoning on computed evidence to avoid hallucinated claims.",
-      "Serverless backend (FastAPI + MongoDB on AWS Lambda, 50+ endpoints) with Plaid bank sync, Terraform IaC, and HMAC-signed webhooks.",
-      "Cross-platform React Native app (31K LOC, 17 feature areas) with biometric unlock, push notifications, and optimistic caching via TanStack Query.",
-      "Real-time sync infrastructure replacing legacy 24-hour batch jobs — 33K+ events processed per day.",
+      "Built the ingestion pipeline that pulls documents from six work tools (Google Drive, Confluence, Gmail, SharePoint, OneDrive, Trello), chunks and embeds them into a vector store, and deduplicates on content so re-syncing never duplicates data.",
+      "Designed retrieval that runs vector search and a Neo4j knowledge graph in parallel, so the assistant answers relationship questions (who owns what, how things connect) that similarity search alone misses, with caching that skips the model on high-confidence matches.",
+      "Enforced per-user permissions at query time, so restricted documents never enter the retrieval path.",
     ],
   },
 ];
 
 const ROLES = [
   {
-    range: "Oct 2025 — Present",
+    range: "Oct 2025 — Nov 2026",
     company: "Kaizen Software Systems",
     title: "Software Engineer",
-    lead: "Building two production AI products end-to-end, an enterprise RAG knowledge assistant and an agentic fintech wealth platform, owning full-stack architecture from mobile and web through AI pipelines and cloud infra.",
+    lead: "Product studio shipping enterprise and consumer software. I owned the APIs, AWS infrastructure and the AI systems on both products below.",
     products: PRODUCTS,
   },
   {
     range: "Jan 2025 — Dec 2025",
     company: "Fuel AI",
     title: "Founding Software Engineer",
-    lead: null,
+    lead: "Data marketplace connecting model builders with a global network of data collectors.",
     bullets: [
-      "Replaced a 24-hour batch sync with real-time webhook infrastructure processing 33K+ events per day.",
-      "Built retry-safe APIs with exponential backoff to absorb 50+ monthly Firebase outages without downtime.",
-      "Shipped a client-facing Panel Bot (Node.js/Express, Firebase) for instant data delivery to partners.",
-      "Deployed microservices to GCP Cloud Run and App Engine, tuned for low cold-start latency under load.",
+      "Replaced 24-hour batch jobs with a webhook-driven pipeline processing 33K+ events a day, cutting delivery from a full day to near real time.",
+      "Kept delivery running through 50+ upstream outages a month with retries and error monitoring, without manual intervention.",
+      "Deployed containerized services to GCP Cloud Run with automated CI/CD, tuned for low cold-start latency and autoscaling.",
+      "Shipped a status service giving partner teams live visibility into the pipeline.",
     ],
   },
   {
@@ -54,9 +55,8 @@ const ROLES = [
     title: "Full Stack Engineer Intern",
     lead: null,
     bullets: [
-      "Built an AI nutrition assistant (React, React Native, Flask, Firebase, Hugging Face) with GPT-driven meal suggestions.",
-      "Integrated OpenAI GPT for NLP-based interactions and the Google Places API for nearby-location suggestions.",
-      "Applied prompt engineering and LLM orchestration patterns to personalize outputs.",
+      "Built a mobile nutrition assistant on React Native, Flask and Firebase that generates personalized meal plans from user dietary profiles.",
+      "Added location-aware restaurant suggestions through the Google Places API.",
     ],
   },
 ];
