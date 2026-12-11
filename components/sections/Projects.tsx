@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Github, Tag } from "lucide-react";
+import { FileText, Github, Tag } from "lucide-react";
 import SectionHeader from "@/components/sections/SectionHeader";
 import Reveal from "@/components/Reveal";
 
@@ -58,14 +58,45 @@ const PROJECTS: Project[] = [
   },
 ];
 
+type EarlierProject = {
+  title: string;
+  context: string;
+  description: string;
+  img: string;
+  stack: string[];
+  code?: string;
+  doc?: string;
+};
+
+const EARLIER: EarlierProject[] = [
+  {
+    title: "TravelX",
+    context: "Immigration verification system, built for Vendia",
+    description:
+      "A full-stack immigration verification platform with create, read, update and delete support for passenger records, built for the client Vendia. I led a team of six through Agile sprints and delivered the MVP on time.",
+    img: "/Assets/travelx.png",
+    stack: ["React", "Django", "AWS", "Firebase", "Vendia"],
+    doc: "/Assets/Dino_Deliverable2.pdf",
+  },
+  {
+    title: "Real estate listings",
+    context: "Full-stack marketplace",
+    description:
+      "A listings platform with map search, real-time chat between buyers and sellers over Socket.io, and JWT authentication.",
+    img: "/Assets/estate.png",
+    stack: ["React", "Express", "MongoDB", "Socket.io", "JWT"],
+    code: "https://github.com/Yaksh88/Estate/tree/estate",
+  },
+];
+
 export default function Projects() {
   return (
     <section id="projects" className="border-b border-line px-6 py-20 sm:px-10 sm:py-28">
       <div className="mx-auto max-w-6xl">
         <SectionHeader eyebrow="02 · Things I've built" title="Projects" />
         <p className="mt-4 max-w-2xl leading-relaxed text-muted">
-          Open-source infrastructure, MIT licensed, built and released through pull requests with
-          CI on every change.
+          Two open-source infrastructure projects, MIT licensed, built and released through pull
+          requests with CI on every change, followed by earlier full-stack work.
         </p>
 
         <div className="mt-14 flex flex-col gap-20">
@@ -147,6 +178,80 @@ export default function Projects() {
             </Reveal>
           ))}
         </div>
+
+        <div className="mt-24 border-t border-line pt-10">
+          <h3 className="text-xl font-semibold tracking-tight text-paper">Earlier full-stack work</h3>
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {EARLIER.map((project) => (
+              <Reveal
+                key={project.title}
+                className="flex flex-col overflow-hidden rounded-lg border border-line bg-panel"
+              >
+                <div className="relative aspect-video w-full overflow-hidden border-b border-line bg-ink">
+                  <Image
+                    src={project.img}
+                    alt={`Screenshot of ${project.title}`}
+                    fill
+                    sizes="(min-width: 768px) 50vw, 100vw"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <h4 className="text-lg font-semibold text-paper">{project.title}</h4>
+                  <p className="text-sm text-edge">{project.context}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">{project.description}</p>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {project.stack.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-line-strong px-2.5 py-1 font-mono text-[11px] text-muted"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="mt-auto flex flex-wrap gap-3 pt-6">
+                    {project.code && (
+                      <a
+                        href={project.code}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-line-strong px-4 py-1.5 font-mono text-xs text-paper transition-all hover:-translate-y-0.5 hover:border-edge hover:text-edge"
+                      >
+                        <Github size={13} />
+                        View code
+                      </a>
+                    )}
+                    {project.doc && (
+                      <a
+                        href={project.doc}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-line-strong px-4 py-1.5 font-mono text-xs text-paper transition-all hover:-translate-y-0.5 hover:border-edge hover:text-edge"
+                      >
+                        <FileText size={13} />
+                        Project document
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+
+        <p className="mt-10 flex items-center gap-2 text-sm text-muted">
+          <Github size={16} />
+          More work lives at{" "}
+          <a
+            href="https://github.com/Yaksh88"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-edge hover:underline"
+          >
+            github.com/Yaksh88
+          </a>
+        </p>
       </div>
     </section>
   );
