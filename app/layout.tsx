@@ -17,9 +17,9 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Yaksh Patel | Full-Stack Software Engineer",
+  title: "Yaksh Patel | Software Engineer",
   description:
-    "Yaksh Patel is a full-stack software engineer building products end-to-end — frontend, backend, cloud infrastructure, and AI pipelines. Software Engineer at Kaizen Software Systems.",
+    "Yaksh Patel is a software engineer who takes ideas from prototype to production: fintech and enterprise AI products, plus open-source infrastructure like the Switchboard LLM gateway and the Strand workflow engine.",
   icons: {
     icon: "/YP.ico",
   },

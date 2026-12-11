@@ -14,7 +14,7 @@ export default function Hero() {
           transition={{ duration: 0.5 }}
           className="font-mono text-xs uppercase tracking-[0.2em] text-edge"
         >
-          Full-Stack Software Engineer
+          Software Engineer
         </motion.p>
 
         <motion.h1
@@ -32,9 +32,10 @@ export default function Hero() {
           transition={{ duration: 0.6, delay: 0.16 }}
           className="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl"
         >
-          I build products end-to-end mobile and web frontends, backend APIs, cloud
-          infrastructure, and, increasingly, the AI pipelines that sit on top of them.
-          Most recently: two production AI platforms, owned from architecture to deploy.
+          I take ideas from prototype to production systems people actually use. Most
+          recently I shipped a fintech app live on the App Store and Google Play and an
+          enterprise AI platform, owning everything from REST APIs and AWS infrastructure to
+          the AI systems running on top.
         </motion.p>
 
         <motion.div

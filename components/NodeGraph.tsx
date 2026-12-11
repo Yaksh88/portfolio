@@ -12,8 +12,8 @@ const BRANCHES: Branch[] = [
     x: 300,
     y: 130,
     leaves: [
-      { label: "FastAPI", usedIn: ["Meridian", "Lumino"] },
-      { label: "PostgreSQL", usedIn: ["Meridian"] },
+      { label: "FastAPI", usedIn: ["Lumino", "Meridian", "Switchboard"] },
+      { label: "PostgreSQL", usedIn: ["Meridian", "Switchboard", "Strand"] },
     ],
   },
   {
@@ -21,7 +21,7 @@ const BRANCHES: Branch[] = [
     x: 610,
     y: 260,
     leaves: [
-      { label: "React", usedIn: ["Meridian", "TravelX", "Brainwave"] },
+      { label: "React", usedIn: ["Lumino", "Switchboard", "Strand"] },
       { label: "React Native", usedIn: ["Lumino", "Nutriverse AI"] },
     ],
   },
@@ -30,7 +30,7 @@ const BRANCHES: Branch[] = [
     x: 920,
     y: 130,
     leaves: [
-      { label: "LangGraph", usedIn: ["Meridian", "Lumino"] },
+      { label: "LangGraph", usedIn: ["Lumino", "Meridian"] },
       { label: "pgvector", usedIn: ["Meridian"] },
     ],
   },
